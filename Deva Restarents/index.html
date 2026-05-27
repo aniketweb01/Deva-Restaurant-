@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deva Restaurant – Fresh. Local. Delicious.</title>
+<meta name="description" content="Deva Restaurant offers fresh, local food with fast delivery. Order online now!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">🍽 Deva</div>
+  <div class="loader-dot"><span></span><span></span><span></span></div>
+</div>
+
+<!-- OFFER BANNER -->
+<div class="offer-banner">🎉 <span>FREE Delivery Above ₹299</span> · Use code <span>DEVA10</span> for 10% off your first order!</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">Deva<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#booking">Book Table</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#info">Contact</a></li>
+    </ul>
+    <div class="nav-search">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Search dishes..." oninput="handleSearch()">
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="toggleTheme()" title="Toggle theme">
+        <i class="fas fa-moon" id="themeIcon"></i>
+      </button>
+      <button class="icon-btn" onclick="openCart()" title="Cart">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="icon-btn hamburger" onclick="openMobMenu()">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" onclick="closeMobMenu()"><i class="fas fa-times"></i></button>
+  <a href="#home" onclick="closeMobMenu()">Home</a>
+  <a href="#menu" onclick="closeMobMenu()">Menu</a>
+  <a href="#booking" onclick="closeMobMenu()">Book Table</a>
+  <a href="#reviews" onclick="closeMobMenu()">Reviews</a>
+  <a href="#info" onclick="closeMobMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-tag">🍴 Fresh · Local · Delicious</div>
+    <h1>Food That Makes You <em>Feel Good</em></h1>
+    <p>Authentic flavours made with love and the freshest ingredients — delivered hot to your door or enjoy at our restaurant.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn btn-primary"><i class="fas fa-utensils"></i> Order Now</a>
+      <a href="#info" class="btn btn-outline"><i class="fas fa-map-marker-alt"></i> Find Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><strong>4.9★</strong><span>Rating</span></div>
+      <div class="stat-item"><strong>50k+</strong><span>Happy Customers</span></div>
+      <div class="stat-item"><strong>20 min</strong><span>Avg Delivery</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- POPULAR -->
+<section class="section" style="padding-bottom: 40px;">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title">🔥 Popular Right Now</div>
+      <div class="section-sub">Most ordered items this week</div>
+    </div>
+    <div class="popular-scroll" id="popularRow"></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="section menu-section" id="menu">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title">Explore Our Menu</div>
+      <div class="section-sub">Every dish made fresh to order</div>
+    </div>
+    <div class="filter-row" id="filterRow"></div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- TABLE BOOKING -->
+<section class="section booking-section" id="booking">
+  <div class="container">
+    <div class="section-head" style="text-align:center;">
+      <div class="section-title">&#x1FA91; Reserve Your Table</div>
+      <div class="section-sub">Book in advance &mdash; we&apos;ll confirm on WhatsApp!</div>
+    </div>
+    <div class="booking-card">
+      <div class="booking-info">
+        <div class="booking-feature">
+          <div class="bf-icon"><i class="fas fa-utensils"></i></div>
+          <div><strong>Dine-In Experience</strong><p>Enjoy fresh meals in our cozy restaurant atmosphere.</p></div>
+        </div>
+        <div class="booking-feature">
+          <div class="bf-icon"><i class="fas fa-clock"></i></div>
+          <div><strong>Timings</strong><p>Mon&ndash;Sat: 8 AM &ndash; 10 PM<br>Sunday: 9 AM &ndash; 9 PM</p></div>
+        </div>
+        <div class="booking-feature">
+          <div class="bf-icon"><i class="fas fa-users"></i></div>
+          <div><strong>Group Bookings</strong><p>From 1 person to large groups &mdash; we accommodate all!</p></div>
+        </div>
+        <div class="booking-feature">
+          <div class="bf-icon"><i class="fab fa-whatsapp"></i></div>
+          <div><strong>WhatsApp Confirmation</strong><p>Get instant confirmation on WhatsApp after booking.</p></div>
+        </div>
+      </div>
+      <div class="booking-form-wrap">
+        <div class="booking-tabs">
+          <button class="btab active" id="btab-table" onclick="switchBookingTab('table')">&#x1FA91; Book Table</button>
+          <button class="btab" id="btab-order" onclick="switchBookingTab('order')">&#x1F371; Online Order</button>
+        </div>
+        <div id="tableForm">
+          <div class="form-group">
+            <label>Your Name <span class="req">*</span></label>
+            <input type="text" id="tb-name" placeholder="e.g. Rahul Sharma">
+          </div>
+          <div class="form-group">
+            <label>Phone Number <span class="req">*</span></label>
+            <input type="tel" id="tb-phone" placeholder="+91 98765 43210">
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Date <span class="req">*</span></label>
+              <input type="date" id="tb-date">
+            </div>
+            <div class="form-group">
+              <label>Time <span class="req">*</span></label>
+              <input type="time" id="tb-time" min="08:00" max="22:00">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Number of Members <span class="req">*</span></label>
+            <div class="member-counter">
+              <button type="button" class="mc-btn" onclick="changeMember(-1)">&minus;</button>
+              <span id="memberCount">2</span>
+              <button type="button" class="mc-btn" onclick="changeMember(1)">+</button>
+              <span class="mc-label">guests</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Special Requests</label>
+            <textarea id="tb-note" rows="2" placeholder="e.g. Birthday celebration, window seat, no onion..."></textarea>
+          </div>
+          <button class="wa-submit-btn" onclick="sendTableBooking()">
+            <i class="fab fa-whatsapp"></i> Confirm Table on WhatsApp
+          </button>
+        </div>
+        <div id="orderQuickForm" style="display:none;">
+          <div style="text-align:center;padding:30px 0;">
+            <div style="font-size:3rem;margin-bottom:16px;">&#x1F371;</div>
+            <h3 style="font-family:var(--font-head);font-size:1.3rem;margin-bottom:10px;">Order Online</h3>
+            <p style="color:var(--text2);font-size:.92rem;margin-bottom:24px;">Browse our menu, add items to cart, and we will send your full order to WhatsApp!</p>
+            <a href="#menu" class="btn btn-primary" style="display:inline-flex;"><i class="fas fa-utensils"></i> Browse Menu &amp; Order</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section reviews-section" id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title">💬 What People Say</div>
+      <div class="section-sub">Genuine reviews from our customers</div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Momos were absolutely amazing! Crispy outside, juicy inside. Delivered in under 20 minutes. Will order again for sure!"</p>
+        <div class="reviewer"><div class="reviewer-av">P</div><div><div class="reviewer-name">Priya S.</div><div class="reviewer-loc">Barshi, Maharashtra</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Best Paneer Chilli in town! The spices are perfect. Vada Pav is also a must-try. Great value for money."</p>
+        <div class="reviewer"><div class="reviewer-av">R</div><div><div class="reviewer-name">Rahul M.</div><div class="reviewer-loc">Solapur, Maharashtra</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★☆</div>
+        <p class="review-text">"Pulav and Gulab Jamun combo is 🔥. Love the WhatsApp ordering — so convenient. Friendly staff too!"</p>
+        <div class="reviewer"><div class="reviewer-av">A</div><div><div class="reviewer-name">Anjali K.</div><div class="reviewer-loc">Osmanabad, Maharashtra</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section class="section info-section" id="info">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title">📍 Find & Contact Us</div>
+      <div class="section-sub">We'd love to see you in person</div>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon"><i class="fas fa-clock"></i></div>
+        <h3>Timings</h3>
+        <p>Mon – Sat: 8:00 AM – 10:00 PM<br>Sunday: 9:00 AM – 9:00 PM</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <h3>Location</h3>
+        <p>Near ST Stand, Main Road,<br>Barshi, Maharashtra 413401</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+        <h3>Call Us</h3>
+        <p>+91 84593 15419<br>Order via WhatsApp anytime!</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><i class="fas fa-motorcycle"></i></div>
+        <h3>Delivery</h3>
+        <p>Free delivery above ₹299.<br>Within 5km radius of Barshi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<section class="section payment-section">
+  <div class="container">
+    <div class="section-title">💳 We Accept</div>
+    <div class="section-sub">Pay easily with your favourite method</div>
+    <div class="payment-icons">
+      <div class="pay-icon phonepe"><i class="fas fa-mobile-alt"></i> PhonePe</div>
+      <div class="pay-icon gpay"><i class="fab fa-google"></i> Google Pay</div>
+      <div class="pay-icon paytm"><i class="fas fa-wallet"></i> Paytm</div>
+      <div class="pay-icon cash"><i class="fas fa-money-bill-wave"></i> Cash on Delivery</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo-f">Deva<span>.</span></div>
+      <p>Fresh, local flavours made with love. Serving Barshi since 2023. Come hungry, leave happy.</p>
+      <div class="social-row">
+        <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/8459315419" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#info">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="#menu">Starters</a></li>
+        <li><a href="#menu">Main Course</a></li>
+        <li><a href="#menu">Desserts</a></li>
+        <li><a href="#menu">Drinks</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2024 Deva Restaurant, Barshi. All rights reserved. Made with ❤️</div>
+</footer>
+
+<!-- CART OVERLAY + SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-head">
+    <h2>🛒 Your Order</h2>
+    <button class="icon-btn" onclick="closeCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-foot" id="cartFoot"></div>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal">
+    <div class="modal-icon">📋</div>
+    <h2>Complete Your Order</h2>
+    <p>We'll send your order details to WhatsApp</p>
+    <input type="text" id="custName" placeholder="Your Name *" required>
+    <input type="tel" id="custPhone" placeholder="Phone Number *" required>
+    <textarea id="custAddress" placeholder="Delivery Address *"></textarea>
+    <div class="modal-btns">
+      <button class="btn modal-btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="sendWhatsApp()"><i class="fab fa-whatsapp"></i> Order on WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal">
+    <div class="success-anim">🎉</div>
+    <h2>Order Sent!</h2>
+    <p>Your order has been sent to WhatsApp. We'll confirm shortly.</p>
+    <p style="margin-top:6px;font-size:.85rem;color:var(--text2);">Thank you for choosing Deva Restaurant!</p>
+    <button class="btn btn-primary" style="margin-top:20px;width:100%;justify-content:center;" onclick="closeSuccess()">Done</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+
+<!-- WA FLOAT -->
+<button class="wa-float" onclick="window.open('https://wa.me/8459315419?text=Hi! I want to place an order.','_blank')" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
